@@ -1,8 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Add streaming file validation to avoid loading complete files into memory.
+- Export validateJsonlFile for programmatic use.
+- Expand stream tests for empty files, CRLF, BOM, malformed records, and file errors.
+
 ## 1.0.0
 
-- Initial release.
-- Validate JSONL syntax with line-numbered diagnostics.
-- Support blank-line policy, object-only validation, BOM, CRLF, and configurable line length.
-- Add JSON output and automated tests.
+- Initial JSON Lines validator.

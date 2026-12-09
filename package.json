@@ -1,11 +1,44 @@
 {
   "name": "jsonl-check",
-  "version": "1.0.0",
-  "description": "A zero-dependency CLI for validating JSON Lines files with precise diagnostics.",
+  "version": "1.1.0",
+  "description": "A zero-dependency CLI and library for streaming JSON Lines validation with line-numbered diagnostics.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "jsonl-check": "./src/cli.js" },
-  "scripts": { "test": "node --test", "check": "node --check src/validate.js && node --check src/cli.js" },
-  "keywords": ["jsonl", "ndjson", "json-lines", "validation", "cli"],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "jsonl-check": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/validate.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/validate.js && node --check src/cli.js",
+    "prepublishOnly": "npm test && npm run check"
+  },
+  "keywords": [
+    "jsonl",
+    "ndjson",
+    "json-lines",
+    "validation",
+    "cli",
+    "streaming",
+    "nodejs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sjehd/jsonl-check.git"
+  },
+  "homepage": "https://github.com/Sjehd/jsonl-check#readme",
+  "bugs": {
+    "url": "https://github.com/Sjehd/jsonl-check/issues"
+  },
   "license": "MIT"
 }
