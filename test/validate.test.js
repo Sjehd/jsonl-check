@@ -10,6 +10,13 @@ test("accepts multiple JSON values and a final newline", () => {
   assert.equal(report.errors.length, 0);
 });
 
+test("treats an empty file as zero records", () => {
+  const report = validateJsonl("");
+  assert.equal(report.totalLines, 0);
+  assert.equal(report.blankLines, 0);
+  assert.equal(report.ok, true);
+});
+
 test("reports malformed JSON with its line number", () => {
   const report = validateJsonl('{"ok":true}\n{"broken":}\n42');
   assert.equal(report.ok, false);

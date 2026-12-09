@@ -9,7 +9,8 @@ export function validateJsonl(input, options = {}) {
     throw new RangeError("maxLineLength must be a positive integer.");
   }
 
-  const lines = input.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const normalized = input.replace(/^\uFEFF/, "");
+  const lines = normalized === "" ? [] : normalized.split(/\r?\n/);
   if (lines.length > 1 && lines[lines.length - 1] === "") lines.pop();
 
   const errors = [];
