@@ -1,0 +1,11 @@
+{
+  "name": "jsonl-check",
+  "version": "1.0.0",
+  "description": "A zero-dependency CLI for validating JSON Lines files with precise diagnostics.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "jsonl-check": "./src/cli.js" },
+  "scripts": { "test": "node --test", "check": "node --check src/validate.js && node --check src/cli.js" },
+  "keywords": ["jsonl", "ndjson", "json-lines", "validation", "cli"],
+  "license": "MIT"
+}

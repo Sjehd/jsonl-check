@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { formatReport, validateJsonl } from "../src/validate.js";
+
+test("accepts multiple JSON values and a final newline", () => {
+  const report = validateJsonl('{"a":1}\n[1,2]\n"hello"\n');
+  assert.equal(report.ok, true);
+  assert.equal(report.totalLines, 3);
+  assert.equal(report.validLines, 3);
+  assert.equal(report.errors.length, 0);
+});
+
+test("reports malformed JSON with its line number", () => {
+  const report = validateJsonl('{"ok":true}\n{"broken":}\n42');
+  assert.equal(report.ok, false);
+  assert.equal(report.errors[0].line, 2);
+  assert.equal(report.errors[0].code, "INVALID_JSON");
+});
+
+test("rejects blank lines by default and can allow them", () => {
+  const input = '{"a":1}\n\n{"b":2}\n';
+  const strict = validateJsonl(input);
+  const relaxed = validateJsonl(input, { allowBlankLines: true });
+  assert.equal(strict.errors[0].code, "BLANK_LINE");
+  assert.equal(relaxed.ok, true);
+  assert.equal(relaxed.blankLines, 1);
+});
+
+test("supports CRLF and a UTF-8 BOM", () => {
+  const report = validateJsonl('\uFEFF{"a":1}\r\n{"b":2}\r\n');
+  assert.equal(report.ok, true);
+  assert.equal(report.totalLines, 2);
+});
+
+test("can require every record to be a JSON object", () => {
+  const report = validateJsonl('{"a":1}\n[1,2]\nnull\n', { requireObject: true });
+  assert.equal(report.validLines, 1);
+  assert.equal(report.errors.length, 2);
+  assert.ok(report.errors.every((item) => item.code === "JSON_OBJECT_REQUIRED"));
+});
+
+test("enforces the configured maximum line length", () => {
+  const report = validateJsonl('{"long":"value"}', { maxLineLength: 5 });
+  assert.equal(report.errors[0].code, "LINE_TOO_LONG");
+});
+
+test("rejects invalid options and non-string input", () => {
+  assert.throws(() => validateJsonl(null), /Input must be a string/);
+  assert.throws(() => validateJsonl("{}", { maxLineLength: 0 }), /positive integer/);
+});
+
+test("formats line-numbered errors", () => {
+  const output = formatReport(validateJsonl('{"ok":1}\nnope'));
+  assert.match(output, /Line 2 \[INVALID_JSON\]/);
+  assert.match(output, /Summary:/);
+});
