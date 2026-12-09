@@ -23,6 +23,12 @@ A zero-dependency Node.js CLI for validating JSON Lines (JSONL / NDJSON) files. 
 
 A final newline is accepted and does not create an extra blank record. UTF-8 BOM and CRLF line endings are supported.
 
+## Large files
+
+The CLI uses a streaming file reader and processes one line at a time, rather than loading the complete file into memory. The validation report stores diagnostics, so a file with an extremely large number of invalid records can still produce a large report.
+
+The exported validateJsonl function validates an in-memory string. Use validateJsonlFile for streaming file validation in Node.js applications.
+
 ## Exit codes
 
 - 0: every record passed the selected checks.
@@ -31,7 +37,7 @@ A final newline is accepted and does not create an extra blank record. UTF-8 BOM
 
 ## Limitations
 
-The CLI currently reads the input file into memory, so it is best suited to ordinary data files rather than extremely large streams. It validates JSON syntax and selected record-shape rules; it does not validate records against a JSON Schema.
+The validator checks JSON syntax and selected record-shape rules; it does not validate records against a JSON Schema.
 
 ## Development
 

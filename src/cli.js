@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-import fs from "node:fs";
-import { validateJsonl, formatReport } from "./validate.js";
+import { validateJsonlFile, formatReport } from "./validate.js";
 
 function usage() {
-  console.log("JSON Lines Validation\n\nUsage:\n  jsonl-check <file> [--json] [--allow-blank-lines] [--require-object]\n\nOptions:\n  --json                 Print machine-readable JSON.\n  --allow-blank-lines    Ignore blank lines instead of reporting them.\n  --require-object       Require each JSON value to be an object.\n  --max-line-length=<n>  Set maximum line length (default 1048576).\n  --help                 Show this help message.\n");
+  console.log("JSON Lines Validation\n\nUsage:\n  jsonl-check <file> [--json] [--allow-blank-lines] [--require-object]\n\nOptions:\n  --json                 Print machine-readable JSON.\n  --allow-blank-lines    Ignore blank lines instead of reporting them.\n  --require-object       Require each JSON value to be an object.\n  --max-line-length=<n>  Set maximum line length (default 1048576).\n  --help                 Show this help message.\n\nFiles are processed as a stream, so the full file is not loaded into memory.\n");
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   if (args.includes("--help") || args.includes("-h")) return usage();
 
@@ -21,8 +20,7 @@ function main() {
   const maxLineLength = maxArg ? Number(maxArg.slice("--max-line-length=".length)) : 1024 * 1024;
 
   try {
-    const input = fs.readFileSync(file, "utf8");
-    const report = validateJsonl(input, {
+    const report = await validateJsonlFile(file, {
       allowBlankLines: args.includes("--allow-blank-lines"),
       requireObject: args.includes("--require-object"),
       maxLineLength,
