@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Prevent JSON parser diagnostics from echoing malformed record contents.
+- Add regression coverage proving sensitive text is absent from JSON and human-readable reports.
+- Document the diagnostic privacy guarantee.
+
 ## 1.1.0
 
 - Add streaming file validation to avoid loading complete files into memory.

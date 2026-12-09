@@ -20,11 +20,15 @@ test("treats an empty file as zero records", () => {
   assert.equal(report.ok, true);
 });
 
-test("reports malformed JSON with its line number", () => {
-  const report = validateJsonl('{"ok":true}\n{"broken":}\n42');
+test("reports malformed JSON with its line number without echoing input", () => {
+  const secret = "token-super-secret-123";
+  const report = validateJsonl('{"ok":true}\n{"token":"' + secret + '" broken}\n42');
   assert.equal(report.ok, false);
   assert.equal(report.errors[0].line, 2);
   assert.equal(report.errors[0].code, "INVALID_JSON");
+  assert.equal(report.errors[0].message, "Record is not valid JSON.");
+  assert.doesNotMatch(JSON.stringify(report), /token-super-secret-123/);
+  assert.doesNotMatch(formatReport(report), /token-super-secret-123/);
 });
 
 test("rejects blank lines by default and can allow them", () => {
@@ -74,6 +78,7 @@ test("validates a file incrementally and preserves line numbers", async () => {
     assert.equal(report.totalLines, 3);
     assert.equal(report.validLines, 2);
     assert.equal(report.errors[0].line, 2);
+    assert.equal(report.errors[0].message, "Record is not valid JSON.");
     assert.equal(report.ok, false);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });

@@ -29,6 +29,10 @@ The CLI uses a streaming file reader and processes one line at a time, rather th
 
 The exported validateJsonl function validates an in-memory string. Use validateJsonlFile for streaming file validation in Node.js applications.
 
+## Privacy
+
+Invalid JSON diagnostics contain the line number and a generic error message. They never echo the malformed record or parser excerpts, which may contain credentials or personal data.
+
 ## Exit codes
 
 - 0: every record passed the selected checks.

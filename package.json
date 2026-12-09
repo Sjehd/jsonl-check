@@ -1,7 +1,7 @@
 {
   "name": "jsonl-check",
-  "version": "1.1.0",
-  "description": "A zero-dependency CLI and library for streaming JSON Lines validation with line-numbered diagnostics.",
+  "version": "1.1.1",
+  "description": "A zero-dependency CLI and library for streaming JSON Lines validation with line-numbered, privacy-safe diagnostics.",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -16,7 +16,8 @@
     "src/",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "test": "node --test",

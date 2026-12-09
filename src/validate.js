@@ -26,8 +26,9 @@ function inspectLine(line, lineNumber, options) {
   let value;
   try {
     value = JSON.parse(line);
-  } catch (error) {
-    return { error: { line: lineNumber, code: "INVALID_JSON", message: error.message } };
+  } catch {
+    // Parser messages can include excerpts of the invalid input. Never echo record contents.
+    return { error: { line: lineNumber, code: "INVALID_JSON", message: "Record is not valid JSON." } };
   }
   if (options.requireObject && (value === null || typeof value !== "object" || Array.isArray(value))) {
     return { error: { line: lineNumber, code: "JSON_OBJECT_REQUIRED", message: "This record is valid JSON but is not a JSON object." } };
